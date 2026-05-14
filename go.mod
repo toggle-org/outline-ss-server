@@ -1,8 +1,6 @@
 module golang.getoutline.org/tunnel-server
 
-go 1.24.1
-
-toolchain go1.24.8
+go 1.25
 
 require (
 	github.com/go-task/task/v3 v3.34.1
@@ -16,7 +14,7 @@ require (
 	github.com/oschwald/geoip2-golang v1.11.0
 	github.com/prometheus/client_golang v1.20.5
 	github.com/shadowsocks/go-shadowsocks2 v0.1.5
-	github.com/stretchr/testify v1.10.0
+	github.com/stretchr/testify v1.11.1
 	golang.getoutline.org/sdk v0.0.21-alpha.1
 	golang.getoutline.org/sdk/x v0.0.9-alpha.1
 	golang.org/x/crypto v0.42.0
@@ -233,7 +231,7 @@ require (
 	github.com/sigstore/sigstore v1.6.3 // indirect
 	github.com/sirupsen/logrus v1.9.3 // indirect
 	github.com/skeema/knownhosts v1.3.0 // indirect
-	github.com/slack-go/slack v0.12.2 // indirect
+	github.com/slack-go/slack v0.23.1 // indirect
 	github.com/spf13/afero v1.9.3 // indirect
 	github.com/spf13/cast v1.7.1 // indirect
 	github.com/spf13/cobra v1.8.1 // indirect
