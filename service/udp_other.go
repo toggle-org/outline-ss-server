@@ -18,6 +18,7 @@ package service
 
 import (
 	"context"
+	"fmt"
 	"net"
 	"time"
 
@@ -54,6 +55,15 @@ func (ln *udpListener) ListenPacket(ctx context.Context) (net.PacketConn, error)
 	conn, err := ln.UDPListener.ListenPacket(ctx)
 	if err != nil {
 		return nil, err
+	}
+	// Set an initial read deadline so the socket can't hang forever if no write ever
+	// reaches `timedPacketConn` (e.g. the first packet is rejected by the validator).
+	if ln.timeout > 0 {
+		err = conn.SetReadDeadline(time.Now().Add(ln.timeout))
+		if err != nil {
+			conn.Close()
+			return nil, fmt.Errorf("failed to set initial read deadline: %w", err)
+		}
 	}
 	return &validatingPacketConn{
 		PacketConn:        &timedPacketConn{PacketConn: conn, defaultTimeout: ln.timeout},
